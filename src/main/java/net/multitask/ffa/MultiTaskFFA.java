@@ -1,5 +1,6 @@
 package net.multitask.ffa;
 
+import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class MultiTaskFFA extends JavaPlugin {
@@ -11,6 +12,8 @@ public final class MultiTaskFFA extends JavaPlugin {
     private KitManager kitManager;
     private RotationManager rotationManager;
     private ShopManager shopManager;
+    private SkinApplier skinApplier;
+    private NpcManager npcManager;
 
     @Override
     public void onEnable() {
@@ -23,8 +26,40 @@ public final class MultiTaskFFA extends JavaPlugin {
         this.kitManager = new KitManager(this, this.itemFactory);
         this.rotationManager = new RotationManager(this, this.kitManager);
         this.shopManager = new ShopManager(this, this.itemFactory, this.coinManager);
+        this.skinApplier = new SkinApplier(this);
+        this.npcManager = new NpcManager(this, this.skinApplier);
 
-        getServer().getPluginManager().registerEvents(this.shopManager, this);
+        var pm = getServer().getPluginManager();
+        pm.registerEvents(this.shopManager, this);
+        pm.registerEvents(new NpcListener(this, this.npcManager, this.shopManager), this);
+        pm.registerEvents(new GameListener(
+                this,
+                this.itemFactory,
+                this.coinManager,
+                this.kitManager,
+                this.rotationManager
+        ), this);
+
+        FfaCommand commandExecutor = new FfaCommand(
+                this,
+                this.coinManager,
+                this.kitManager,
+                this.rotationManager,
+                this.shopManager,
+                this.npcManager
+        );
+
+        PluginCommand ffaCmd = getCommand("ffa");
+        if (ffaCmd != null) {
+            ffaCmd.setExecutor(commandExecutor);
+            ffaCmd.setTabCompleter(commandExecutor);
+        }
+
+        PluginCommand shopCmd = getCommand("shop");
+        if (shopCmd != null) {
+            shopCmd.setExecutor(commandExecutor);
+        }
+
         getLogger().info("MultiTaskFFA enabled!");
     }
 
@@ -32,6 +67,9 @@ public final class MultiTaskFFA extends JavaPlugin {
     public void onDisable() {
         if (this.rotationManager != null) {
             this.rotationManager.stopCycleTask();
+        }
+        if (this.npcManager != null) {
+            this.npcManager.removeSpawnedEntities();
         }
         if (this.coinManager != null) {
             this.coinManager.save();
@@ -65,5 +103,9 @@ public final class MultiTaskFFA extends JavaPlugin {
 
     public ShopManager getShopManager() {
         return shopManager;
+    }
+
+    public NpcManager getNpcManager() {
+        return npcManager;
     }
 }
