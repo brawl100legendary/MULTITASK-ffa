@@ -1,0 +1,19 @@
+name: MultiTaskFFA
+version: 1.0.0
+main: net.multitask.ffa.MultiTaskFFA
+api-version: "1.21"
+softdepend: [LegendaryTnt, RedhornStonethresher]
+
+commands:
+  ffa:
+    description: MultiTaskFFA commands
+    usage: /ffa <setspawn|start|reload|npc|coins>
+  shop:
+    description: Open FFA coin shop
+    usage: /shop
+
+permissions:
+  multitaskffa.admin:
+    description: Admin commands for MultiTaskFFA
+    default: op
+    
