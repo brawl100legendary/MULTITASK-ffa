@@ -1,19 +1,21 @@
 name: MultiTaskFFA
-version: 1.0.0
+version: '${project.version}'
 main: net.multitask.ffa.MultiTaskFFA
 api-version: "1.21"
+author: MultiTaskServer
+description: Rotating-kit FFA with coin shop and skinned shop NPCs.
 softdepend: [LegendaryTnt, RedhornStonethresher]
 
 commands:
-  ffa:
-    description: MultiTaskFFA commands
-    usage: /ffa <setspawn|start|reload|npc|coins>
   shop:
-    description: Open FFA coin shop
+    description: Open the FFA coin shop.
     usage: /shop
+  ffa:
+    description: MultiTaskFFA administration.
+    usage: /ffa <setspawn|start|reload|npc|coins>
+    permission: multitaskffa.admin
 
 permissions:
   multitaskffa.admin:
-    description: Admin commands for MultiTaskFFA
+    description: Access to all /ffa admin subcommands.
     default: op
-    

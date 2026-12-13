@@ -1,0 +1,294 @@
+# ============================================================================
+#  MultiTaskFFA - config.yml        (reload with /ffa reload)
+# ============================================================================
+# Item entry keys (used by kits.*.items and shop.items):
+#   material: BUKKIT_MATERIAL          fallback-material: USED_IF_MATERIAL_MISSING
+#   amount: 1 | max                    stacks: N  (N full stacks of the item)
+#   enchants: {sharpness: 5, ...}      (minecraft enchant ids, levels may exceed vanilla)
+#   name / lore (legacy &-codes, &#rrggbb)   unbreakable: true
+#   durability: N   -> N uses REMAINING (flint & steel, crossbow ...)
+#   slot: head | chest | legs | feet | offhand | 0-35   (kits only; omitted = normal inventory)
+#   flaming: true          -> bow/crossbow arrows are set on fire
+#   regen-seconds: N       -> item is handed back N seconds after it is placed
+#   legendary: some_id     -> free-form tag stored on the item
+
+# Seconds between kit rotations (15 min = 900)
+rotation-seconds: 900
+# Damage protection after teleport/rotation (covers the roulette as well)
+protection-seconds: 4
+teleport-on-join: true
+heal-on-rotate: true
+actionbar-timer: true
+
+roulette:
+  steps: 12        # number of title frames before the final kit is shown
+  step-ticks: 3    # ticks between frames
+
+spawn:
+  world: world
+  x: 0.5
+  y: 80.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+coins:
+  kill-reward: 10
+  kill-cooldown-seconds: 180   # per killer -> victim pair
+
+npc:
+  name: "&6&lМАГАЗИН"
+
+messages:
+  prefix: "&8[&6FFA&8] &r"
+  no-permission: "&cУ вас нет прав."
+  player-only: "&cЭту команду может использовать только игрок."
+  usage: "&eИспользование: &f{usage}"
+  reloaded: "&aКонфигурация перезагружена."
+  spawn-set: "&aТочка спавна установлена."
+  rotation-started: "&aРотация набора запущена."
+  # Sent through /tellraw when custom/shop items are moved to the ender chest
+  stowed: "&6Ваши кастомные вещи были сложены в эндер сундук"
+  kit-chosen: "&eВыбран набор: &f{kit}"
+  roulette-subtitle: "&7Выбираем набор..."
+  chosen-subtitle: "&aНовый набор!"
+  rotation-actionbar: "&7Следующий набор через &e{time}"
+  kill-reward: "&6+{coins} монет &7(баланс: {balance})"
+  not-enough-coins: "&cНедостаточно монет! Нужно &6{price}&c, у вас &6{balance}&c."
+  purchased: "&aВы купили &f{item} &aза &6{price} &aмонет."
+  player-not-found: "&cИгрок не найден."
+  invalid-amount: "&cНеверное число."
+  coins-updated: "&aБаланс &f{player}&a: &6{balance}"
+  coins-balance: "&eБаланс &f{player}&e: &6{balance}"
+  npc-invalid-id: "&cID может содержать только a-z, 0-9, _ и - (до 32 символов)."
+  npc-exists: "&cNPC &f{id} &cуже существует."
+  npc-missing: "&cNPC &f{id} &cне найден."
+  npc-spawned: "&aNPC &f{id} &aсоздан."
+  npc-removed: "&aNPC &f{id} &aудалён."
+  npc-moved: "&aNPC &f{id} &aперемещён."
+  npc-skin-pending: "&7Загрузка скина для &f{id}&7..."
+  npc-skin-ok: "&aСкин для &f{id} &aприменён."
+  npc-skin-fail: "&cНе удалось применить скин (URL недоступен или неверен)."
+
+# ----------------------------------------------------------------------------
+#  SHOP
+# ----------------------------------------------------------------------------
+shop:
+  title: "&6&lFFA Shop"
+  rows: 5
+  filler: true
+  balance-name: "&6Ваш баланс: &e{balance} монет"
+  price-lore:
+    - ""
+    - "&7Цена: &6{price} монет"
+    - "&eНажмите, чтобы купить"
+  # Every purchased item is tagged persistent_item (survives rotations).
+  # Optional per entry:  command: "some command {player}"  -> run from console instead of giving the item.
+  items:
+    - {id: totem, price: 100, material: TOTEM_OF_UNDYING, name: "&eТотем бессмертия"}
+    - {id: egapple, price: 60, material: ENCHANTED_GOLDEN_APPLE, amount: 1, name: "&dЗачарованное золотое яблоко"}
+    # Price for the whole stack is editable here.
+    - {id: egapple_stack, price: 30, material: ENCHANTED_GOLDEN_APPLE, amount: max, name: "&dЗачарованные яблоки (стак)"}
+    - {id: tnt_cart, price: 20, material: TNT_MINECART, amount: 1, name: "&cTNT-вагонетка"}
+    # Custom TNT minecarts. To bind them to LegendaryTnt add e.g.  command: "legendarytnt give {player} <id>"
+    - {id: cart_reinforced, price: 30, material: TNT_MINECART, name: "&c&lУсиленная TNT-вагонетка", lore: ["&7Кастомная вагонетка"]}
+    - {id: cart_double, price: 45, material: TNT_MINECART, name: "&c&lДвойная TNT-вагонетка", lore: ["&7Кастомная вагонетка"]}
+    - {id: cart_mega, price: 60, material: TNT_MINECART, name: "&4&lМега TNT-вагонетка", lore: ["&7Кастомная вагонетка"]}
+    - {id: cobwebs, price: 30, material: COBWEB, amount: 64, name: "&fПаутина x64"}
+    - {id: flint, price: 50, material: FLINT_AND_STEEL, durability: 5, name: "&6Огниво (5 использований)"}
+    - {id: crossbow_qc, price: 100, material: CROSSBOW, durability: 20, enchants: {quick_charge: 3}, name: "&bАрбалет: быстрая зарядка III"}
+    - {id: crossbow_flame, price: 150, material: CROSSBOW, durability: 10, flaming: true, enchants: {flame: 1}, name: "&6Пылающий арбалет", lore: ["&7Стрелы поджигают цель"]}
+    - id: legendary_sword
+      price: 300
+      material: NETHERITE_SWORD
+      unbreakable: true
+      legendary: sword
+      name: "&6&lЛегендарный меч"
+      lore: ["&7Легендарное оружие"]
+      enchants: {sharpness: 7, fire_aspect: 3, unbreaking: 5, mending: 1}
+    - id: legendary_axe
+      price: 500
+      material: NETHERITE_AXE
+      unbreakable: true
+      legendary: axe
+      name: "&6&lЛегендарный топор"
+      lore: ["&7Легендарное оружие"]
+      enchants: {sharpness: 8, efficiency: 6, unbreaking: 5}
+    - id: legendary_mace
+      price: 800
+      material: MACE
+      unbreakable: true
+      legendary: mace
+      name: "&6&lЛегендарная булава"
+      lore: ["&7Легендарное оружие"]
+      enchants: {density: 8, wind_burst: 3, breach: 4, unbreaking: 5}
+    - id: legendary_spear
+      price: 1200
+      material: NETHERITE_SPEAR
+      fallback-material: TRIDENT
+      unbreakable: true
+      legendary: spear
+      name: "&6&lЛегендарное копьё"
+      lore: ["&7Легендарное оружие"]
+      enchants: {sharpness: 8, lunge: 3, unbreaking: 5}
+    - id: regen_tnt_cart
+      price: 2000
+      material: TNT_MINECART
+      regen-seconds: 15
+      legendary: regen_tnt_cart
+      name: "&c&lСамовосстанавливающаяся TNT-вагонетка"
+      lore: ["&7Возвращается через 15 секунд после установки"]
+    - {id: crown, price: 500, material: CARVED_PUMPKIN, name: "&6&lКорона", lore: ["&7Носите на голове - набор не заменит шлем"]}
+
+# ----------------------------------------------------------------------------
+#  KITS   (title-prefix / title-suffix may contain resource-pack unicode icons)
+# ----------------------------------------------------------------------------
+kits:
+  uhc:
+    name: "UHC"
+    enabled: true
+    title-prefix: ""
+    title-suffix: ""
+    infinite-buffs: false
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: DIAMOND_HELMET, enchants: {protection: 3}}
+      - {slot: chest, material: DIAMOND_CHESTPLATE, enchants: {protection: 2}}
+      - {slot: legs, material: DIAMOND_LEGGINGS, enchants: {protection: 2}}
+      - {slot: feet, material: DIAMOND_BOOTS, enchants: {protection: 3}}
+      - {slot: offhand, material: SHIELD}
+      - {material: DIAMOND_SWORD, enchants: {sharpness: 3}}
+      - {material: DIAMOND_AXE, enchants: {efficiency: 3}}
+      - {material: DIAMOND_PICKAXE, enchants: {efficiency: 3}}
+      - {material: BOW, enchants: {power: 1}}
+      - {material: CROSSBOW, enchants: {piercing: 1}}
+      - {material: GOLDEN_APPLE, amount: 8}
+      - {material: WATER_BUCKET, amount: 4}
+      - {material: LAVA_BUCKET, amount: 2}
+      - {material: COBWEB, amount: 8}
+      - {material: OAK_PLANKS, stacks: 2}
+      - {material: ARROW, amount: 10}
+
+  low_tier_cart:
+    name: "Low Tier Cart"
+    enabled: true
+    # "\uE001" is an example resource-pack codepoint - replace with your TNT-minecart icon glyph.
+    title-prefix: "\uE001 "
+    title-suffix: " \uE001"
+    infinite-buffs: true
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: IRON_HELMET, enchants: {protection: 2}}
+      - {slot: chest, material: IRON_CHESTPLATE, enchants: {protection: 2}}
+      - {slot: legs, material: IRON_LEGGINGS, enchants: {protection: 2}}
+      - {slot: feet, material: IRON_BOOTS, enchants: {protection: 2}}
+      - {slot: offhand, material: SHIELD, enchants: {unbreaking: 3}}
+      - {material: IRON_SWORD, enchants: {sharpness: 2}}
+      - {material: TNT_MINECART, amount: 5}
+      - {material: RAIL, amount: 64}
+      - {material: POWERED_RAIL, amount: 16}
+      - {material: BOW, enchants: {power: 2}}
+      - {material: ARROW, amount: 32}
+      - {material: GOLDEN_APPLE, amount: 16}
+      - {material: COBWEB, amount: 16}
+
+  modern_smp:
+    name: "Modern SMP"
+    enabled: true
+    title-prefix: ""
+    title-suffix: ""
+    infinite-buffs: true
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: DIAMOND_HELMET, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: chest, material: DIAMOND_CHESTPLATE, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: legs, material: DIAMOND_LEGGINGS, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: feet, material: DIAMOND_BOOTS, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: offhand, material: SHIELD, enchants: {unbreaking: 3}}
+      - {material: NETHERITE_SWORD, enchants: {sharpness: 5, fire_aspect: 2}}
+      - {material: NETHERITE_AXE, enchants: {sharpness: 5}}
+      - {material: WIND_CHARGE, amount: 32}
+      - {material: COBWEB, amount: 64}
+      - {material: ENCHANTED_GOLDEN_APPLE, amount: 2}
+      - {material: PACKED_ICE, amount: 64}
+      - {material: EXPERIENCE_BOTTLE, amount: 64}
+      - {material: ENDER_PEARL, amount: 16}
+      - {material: WATER_BUCKET, amount: 3}
+      - {material: GOLDEN_APPLE, amount: 64}
+      - {material: GOLDEN_CARROT, amount: 64}
+      - {material: CHORUS_FRUIT, amount: 64}
+
+  spear_mace:
+    name: "Spear | Mace"
+    enabled: true
+    title-prefix: ""
+    title-suffix: ""
+    infinite-buffs: true
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: NETHERITE_HELMET, enchants: {protection: 4}}
+      - {slot: chest, material: NETHERITE_CHESTPLATE, enchants: {protection: 4}}
+      - {slot: legs, material: NETHERITE_LEGGINGS, enchants: {protection: 4}}
+      - {slot: feet, material: NETHERITE_BOOTS, enchants: {protection: 4, feather_falling: 4}}
+      - {slot: offhand, material: SHIELD, enchants: {unbreaking: 3}}
+      - {material: NETHERITE_SPEAR, fallback-material: NETHERITE_SWORD, enchants: {sharpness: 5, unbreaking: 3, lunge: 3}}
+      - {material: MACE, enchants: {density: 5, wind_burst: 1, unbreaking: 3}}
+      - {material: NETHERITE_SWORD, enchants: {sharpness: 5, unbreaking: 3}}
+      - {material: NETHERITE_AXE, enchants: {sharpness: 5, unbreaking: 3}}
+      - {material: GOLDEN_APPLE, stacks: 1}
+      - {material: COOKED_BEEF, stacks: 1}
+      - {material: ENDER_PEARL, stacks: 4}
+      - {material: WIND_CHARGE, stacks: 3}
+
+  diamond_smp:
+    name: "Diamond SMP"
+    enabled: true
+    title-prefix: ""
+    title-suffix: ""
+    infinite-buffs: true
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: DIAMOND_HELMET, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: chest, material: DIAMOND_CHESTPLATE, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: legs, material: DIAMOND_LEGGINGS, enchants: {protection: 4, unbreaking: 3, mending: 1, swift_sneak: 3}}
+      - {slot: feet, material: DIAMOND_BOOTS, enchants: {protection: 4, unbreaking: 3, mending: 1, feather_falling: 4, depth_strider: 3}}
+      - {slot: offhand, material: SHIELD, enchants: {unbreaking: 3, mending: 1}}
+      - {material: DIAMOND_SWORD, enchants: {sharpness: 5, fire_aspect: 2, unbreaking: 3}}
+      - {material: DIAMOND_AXE, enchants: {sharpness: 5, unbreaking: 3}}
+      - {material: NETHERITE_PICKAXE, enchants: {silk_touch: 1, mending: 1, efficiency: 5, unbreaking: 3}}
+      - {material: GOLDEN_APPLE, stacks: 2}
+      - {material: OAK_LOG, stacks: 1}
+      - {material: COBWEB, amount: 48}
+      - {material: WATER_BUCKET, amount: 4}
+      - {material: EXPERIENCE_BOTTLE, stacks: 1}
+      - {material: ENDER_PEARL, amount: 12}
+      - {material: CHORUS_FRUIT, amount: 3}
+
+  tnt_kit:
+    name: "TNT Kit"
+    enabled: true
+    title-prefix: ""
+    title-suffix: ""
+    infinite-buffs: true
+    replace-helmet-if-pumpkin: true
+    items:
+      - {slot: head, material: DIAMOND_HELMET, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: chest, material: DIAMOND_CHESTPLATE, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: legs, material: DIAMOND_LEGGINGS, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: feet, material: DIAMOND_BOOTS, enchants: {protection: 4, unbreaking: 3, mending: 1}}
+      - {slot: offhand, material: SHIELD, enchants: {unbreaking: 3}}
+      - {material: DIAMOND_LEGGINGS, enchants: {blast_protection: 3}}
+      - {material: WOODEN_SPEAR, fallback-material: WOODEN_SWORD, enchants: {knockback: 2}}
+      - {material: WOODEN_SWORD, enchants: {sharpness: 5, knockback: 2}}
+      - {material: GOLDEN_APPLE, stacks: 1}
+      - {material: COBWEB, stacks: 1}
+      - {material: FLINT_AND_STEEL, enchants: {mending: 1}}
+      - {material: FLINT_AND_STEEL, enchants: {mending: 1}}
+      - {material: COOKED_BEEF, stacks: 1}
+      - {material: OAK_SLAB, stacks: 1}
+      - {material: REDSTONE_BLOCK, stacks: 1}
+      - {material: EXPERIENCE_BOTTLE, stacks: 1}
+      - {material: FISHING_ROD, enchants: {unbreaking: 2, mending: 1}}
+      - {material: TNT, stacks: 2}
+      - {material: ENDER_PEARL, stacks: 2}
+      - {material: WIND_CHARGE, stacks: 3}
